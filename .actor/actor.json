@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "website-screenshot-change-detector",
+  "title": "Website Screenshot API with Change Detection",
+  "description": "Capture a PNG or JPEG screenshot of any public web page URL (or raw HTML) and get an image hash to detect visual changes between scheduled runs.",
+  "version": "0.2",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "defaultMemoryMbytes": 1024,
+  "minMemoryMbytes": 256,
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "readme": "../README.md"
+}

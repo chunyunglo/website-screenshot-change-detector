@@ -1,0 +1,82 @@
+name: website-screenshot-change-detector
+title: Website Screenshot API with Change Detection
+description: Capture a PNG or JPEG screenshot of any public web page URL (or raw HTML) and get an image hash to detect visual changes between scheduled runs.
+version: "0.2"
+upstream:
+  repo: microsoft/playwright-python
+requirements:
+  - playwright==1.49.0
+input:
+  properties:
+    url:
+      title: Page URL
+      type: string
+      editor: textfield
+      description: "Public http:// or https:// URL to capture. Localhost and private network addresses are rejected. Provide either url or html, not both."
+      prefill: "https://example.com"
+    html:
+      title: Raw HTML
+      type: string
+      editor: textarea
+      description: "Alternative to url - HTML markup to render and capture (max 1,000,000 characters). Provide either url or html, not both."
+    width:
+      title: Viewport width (px)
+      type: integer
+      editor: number
+      default: 1280
+      description: "Browser viewport width in pixels, 200 to 3840."
+    height:
+      title: Viewport height (px)
+      type: integer
+      editor: number
+      default: 720
+      description: "Browser viewport height in pixels, 200 to 2160."
+    fullPage:
+      title: Full page
+      type: boolean
+      editor: checkbox
+      default: false
+      description: "Capture the whole scrollable page instead of only the viewport. Height is capped at 10000 px."
+    format:
+      title: Image format
+      type: string
+      editor: select
+      enum: [png, jpeg]
+      default: png
+      description: "Output image format: png or jpeg."
+    jpegQuality:
+      title: JPEG quality
+      type: integer
+      editor: number
+      default: 80
+      description: "JPEG quality 1 to 100. Ignored for png."
+    waitMs:
+      title: Extra wait (ms)
+      type: integer
+      editor: number
+      default: 0
+      description: "Extra time to wait after the page load event before capturing, 0 to 30000 ms. Useful for late-rendering pages."
+    timeoutSecs:
+      title: Navigation timeout (s)
+      type: integer
+      editor: number
+      default: 30
+      description: "Maximum seconds to wait for the page to load, 5 to 120."
+    previousHash:
+      title: Previous image hash
+      type: string
+      editor: textfield
+      description: "Optional 64-character lowercase hex SHA-256 from an earlier run (field imageSha256). If given, the output field changed tells whether the capture differs."
+    includeImage:
+      title: Include image in output
+      type: boolean
+      editor: checkbox
+      default: true
+      description: "Return the image as base64 in field imageBase64. Images over about 6 MB are omitted (hash and size are still returned)."
+  required: []
+pricing:
+  event: screenshot
+  title: Screenshot captured
+  usd: 0.006
+limits:
+  memoryMbytes: 1024
