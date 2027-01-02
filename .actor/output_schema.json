@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of Website Screenshot API with Change Detection",
+  "description": "Capture a PNG or JPEG screenshot of any public web page URL (or raw HTML) and get an image hash to detect visual changes between scheduled runs.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "One row per processed input",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

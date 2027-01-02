@@ -1,0 +1,145 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "status": {
+        "description": "status",
+        "example": "ok"
+      },
+      "source": {
+        "description": "source",
+        "example": "html"
+      },
+      "url": {
+        "description": "url",
+        "example": ""
+      },
+      "finalUrl": {
+        "description": "finalUrl",
+        "example": ""
+      },
+      "httpStatus": {
+        "description": "httpStatus",
+        "example": null
+      },
+      "title": {
+        "description": "title",
+        "example": ""
+      },
+      "format": {
+        "description": "format",
+        "example": "png"
+      },
+      "width": {
+        "description": "width",
+        "example": 800
+      },
+      "height": {
+        "description": "height",
+        "example": 600
+      },
+      "imageBytes": {
+        "description": "imageBytes",
+        "example": 4023
+      },
+      "imageSha256": {
+        "description": "imageSha256",
+        "example": "88fcc2629e58bd459d00987da5cfc715040a4985c184e619112ca5187ab25661"
+      },
+      "changed": {
+        "description": "changed",
+        "example": null
+      },
+      "imageBase64": {
+        "description": "imageBase64",
+        "example": "iVBORw0KGgoAAAANSUhEUgAAAyAAAAJYCAIAAAAVFBUnAAAAAXNSR0IArs4c6QAAD3FJREFUeJzt3S90XNeBwOGnnJ4zE7RTlGHRIotliioWsWpRtcgKiljF6qIamsVBEYuCMkVRUBRUGWWMVkGV0cpoZaYwmUnICyxbyjrOHju/xJvu96F5f859A3/n3jd3lp48eTIA"
+      },
+      "capturedAt": {
+        "description": "capturedAt",
+        "example": "2026-12-01T09:54:29+00:00"
+      },
+      "message": {
+        "description": "message",
+        "example": ""
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "status",
+          "source",
+          "url",
+          "finalUrl",
+          "httpStatus",
+          "title",
+          "format",
+          "width",
+          "height",
+          "imageBytes",
+          "imageSha256",
+          "changed",
+          "imageBase64",
+          "capturedAt",
+          "message"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "status": {
+            "label": "status"
+          },
+          "source": {
+            "label": "source"
+          },
+          "url": {
+            "label": "url"
+          },
+          "finalUrl": {
+            "label": "finalUrl"
+          },
+          "httpStatus": {
+            "label": "httpStatus"
+          },
+          "title": {
+            "label": "title"
+          },
+          "format": {
+            "label": "format"
+          },
+          "width": {
+            "label": "width"
+          },
+          "height": {
+            "label": "height"
+          },
+          "imageBytes": {
+            "label": "imageBytes"
+          },
+          "imageSha256": {
+            "label": "imageSha256"
+          },
+          "changed": {
+            "label": "changed"
+          },
+          "imageBase64": {
+            "label": "imageBase64"
+          },
+          "capturedAt": {
+            "label": "capturedAt"
+          },
+          "message": {
+            "label": "message"
+          }
+        }
+      }
+    }
+  }
+}
